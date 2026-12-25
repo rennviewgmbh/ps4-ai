@@ -1,0 +1,5 @@
+cpu_threads exit=0
+gpu_fa0 exit=0
+gpu_prod_depth exit=0
+gpu_prod_pp exit=0
+cpu_depth exit=0

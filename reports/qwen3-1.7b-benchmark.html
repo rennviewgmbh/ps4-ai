@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 Pro local LLM benchmark — CPU vs GPU</title>
+<style>
+:root { --bg:#f7f7f8; --card:#fff; --fg:#111827; --muted:#6b7280; --border:#e5e7eb; --accent:#2563eb; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1115; --card:#171a21; --fg:#e5e7eb; --muted:#9ca3af; --border:#2a2f3a; --accent:#60a5fa; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:28px 20px 60px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:34px 0 10px; } h3 { font-size:15px; margin:22px 0 6px; }
+.muted { color:var(--muted); }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:20px 0; }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .v { font-size:30px; font-weight:700; color:var(--accent); }
+.kpi .l { font-size:13px; color:var(--muted); }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:14px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+svg.chart { width:100%; height:auto; }
+svg .ct { font-size:14px; font-weight:600; fill:var(--fg); }
+svg .ax { font-size:11px; fill:var(--muted); }
+svg .val { font-size:10.5px; fill:var(--fg); }
+svg .grid { stroke:var(--border); stroke-width:1; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:13.5px; }
+th, td { padding:7px 10px; border-bottom:1px solid var(--border); text-align:left; }
+th { font-weight:600; color:var(--muted); }
+.note { border-left:3px solid var(--accent); padding:8px 14px; background:var(--card); border-radius:6px; }
+ul { padding-left:20px; }
+</style></head><body><main>
+<h1>PS4 Pro local LLM benchmark — CPU vs GPU</h1>
+<div class="muted">Qwen3-1.7B Q4_K_M · llama.cpp 7b923e60a · Ubuntu 24.04 on PS4 Multiboot · generated 2026-12-25 19:05 UTC</div>
+<div class="note" style="border-color:#16a34a"><b>Benchmark complete</b> — all five runs finished.</div>
+
+<div class="kpis">
+<div class="kpi"><div class="l">Prompt reading speed-up</div><div class="v">11.4×</div><div class="l">387.2 vs 33.9 tok/s</div></div><div class="kpi"><div class="l">Generation speed-up</div><div class="v">4.7×</div><div class="l">53.2 vs 11.3 tok/s</div></div><div class="kpi"><div class="l">Hermes turn (GPU)</div><div class="v">125 s</div><div class="l">was &gt;12 min on CPU (never finished)</div></div><div class="kpi"><div class="l">Peak APU temp</div><div class="v">62 °C</div><div class="l">fan pinned at full speed</div></div>
+</div>
+
+<div class="note"><b>Verdict:</b> the patched RADV Vulkan driver turns the PS4 Pro GPU into a usable inference engine.
+Prompt reading is about 11.4× faster and generation about 4.7× faster than all 8 Jaguar CPU cores,
+which cut a full Hermes agent turn from more than 12 minutes to about 2 minutes. Speed falls as the context fills, so long chats get slower.</div>
+
+<h2>Charts</h2>
+<div class="grid2">
+<div class="card"><svg viewBox="0 0 640 300" class="chart" role="img" aria-label="Qwen3-1.7B Q4_K_M — CPU (8 threads) vs PS4 GPU">
+<text x="56" y="20" class="ct">Qwen3-1.7B Q4_K_M — CPU (8 threads) vs PS4 GPU</text>
+<line x1="56" x2="624" y1="244.0" y2="244.0" class="grid"/>
+<text x="50" y="248.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="192.0" y2="192.0" class="grid"/>
+<text x="50" y="196.0" class="ax" text-anchor="end">111</text>
+<line x1="56" x2="624" y1="140.0" y2="140.0" class="grid"/>
+<text x="50" y="144.0" class="ax" text-anchor="end">223</text>
+<line x1="56" x2="624" y1="88.0" y2="88.0" class="grid"/>
+<text x="50" y="92.0" class="ax" text-anchor="end">334</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">445</text>
+<text x="14" y="140.0" class="ax" transform="rotate(-90 14 140.0)" text-anchor="middle">tok/s</text>
+<rect x="91.5" y="228.2" width="68.0" height="15.8" fill="#6b7280" rx="2"><title>CPU, 8 threads · Prompt reading (pp512): 33.9 tok/s</title></rect>
+<text x="125.5" y="224.2" class="val" text-anchor="middle">33.9</text>
+<rect x="162.5" y="63.1" width="68.0" height="180.9" fill="#2563eb" rx="2"><title>GPU, flash-attn off, f16 KV · Prompt reading (pp512): 387.2 tok/s</title></rect>
+<text x="196.5" y="59.1" class="val" text-anchor="middle">387.2</text>
+<rect x="233.5" y="82.2" width="68.0" height="161.8" fill="#16a34a" rx="2"><title>GPU, production (64K, q8/q4 KV) · Prompt reading (pp512): 346.4 tok/s</title></rect>
+<text x="267.5" y="78.2" class="val" text-anchor="middle">346.4</text>
+<text x="198.0" y="262" class="ax" text-anchor="middle">Prompt reading (pp512)</text>
+<rect x="375.5" y="238.7" width="68.0" height="5.3" fill="#6b7280" rx="2"><title>CPU, 8 threads · Text generation (tg128): 11.3 tok/s</title></rect>
+<text x="409.5" y="234.7" class="val" text-anchor="middle">11.3</text>
+<rect x="446.5" y="219.1" width="68.0" height="24.9" fill="#2563eb" rx="2"><title>GPU, flash-attn off, f16 KV · Text generation (tg128): 53.2 tok/s</title></rect>
+<text x="480.5" y="215.1" class="val" text-anchor="middle">53.2</text>
+<rect x="517.5" y="224.9" width="68.0" height="19.1" fill="#16a34a" rx="2"><title>GPU, production (64K, q8/q4 KV) · Text generation (tg128): 40.9 tok/s</title></rect>
+<text x="551.5" y="220.9" class="val" text-anchor="middle">40.9</text>
+<text x="482.0" y="262" class="ax" text-anchor="middle">Text generation (tg128)</text>
+<rect x="56" y="282" width="10" height="10" fill="#6b7280"/>
+<text x="70" y="291" class="ax">CPU, 8 threads</text>
+<rect x="176" y="282" width="10" height="10" fill="#2563eb"/>
+<text x="190" y="291" class="ax">GPU, flash-attn off, f16 KV</text>
+<rect x="387" y="282" width="10" height="10" fill="#16a34a"/>
+<text x="401" y="291" class="ax">GPU, production (64K, q8/q4 KV)</text>
+</svg></div><div class="card"><svg viewBox="0 0 640 300" class="chart" role="img" aria-label="Prompt reading speed as the context fills (pp512 at depth)">
+<text x="56" y="20" class="ct">Prompt reading speed as the context fills (pp512 at depth)</text>
+<line x1="56" x2="624" y1="240.0" y2="240.0" class="grid"/>
+<text x="50" y="244.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="189.0" y2="189.0" class="grid"/>
+<text x="50" y="193.0" class="ax" text-anchor="end">97</text>
+<line x1="56" x2="624" y1="138.0" y2="138.0" class="grid"/>
+<text x="50" y="142.0" class="ax" text-anchor="end">194</text>
+<line x1="56" x2="624" y1="87.0" y2="87.0" class="grid"/>
+<text x="50" y="91.0" class="ax" text-anchor="end">291</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">388</text>
+<text x="14" y="138.0" class="ax" transform="rotate(-90 14 138.0)" text-anchor="middle">tok/s</text>
+<text x="56.0" y="256" class="ax" text-anchor="middle">0</text>
+<text x="127.0" y="256" class="ax" text-anchor="middle">2K</text>
+<text x="198.0" y="256" class="ax" text-anchor="middle">4K</text>
+<text x="340.0" y="256" class="ax" text-anchor="middle">8K</text>
+<text x="624.0" y="256" class="ax" text-anchor="middle">16K</text>
+<text x="340.0" y="274" class="ax" text-anchor="middle">tokens already in context</text>
+<polyline fill="none" stroke="#6b7280" stroke-width="2.2" points="56.0,222.7 127.0,227.3 198.0,229.9"/>
+<circle cx="56.0" cy="222.7" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 0: 32.9</title></circle>
+<text x="56.0" y="214.7" class="val" text-anchor="middle">32.9</text>
+<circle cx="127.0" cy="227.3" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 2K: 24.2</title></circle>
+<text x="127.0" y="219.3" class="val" text-anchor="middle">24.2</text>
+<circle cx="198.0" cy="229.9" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 4K: 19.2</title></circle>
+<text x="198.0" y="221.9" class="val" text-anchor="middle">19.2</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="56.0,57.9 127.0,117.6 198.0,143.6 340.0,172.2 624.0,197.5"/>
+<circle cx="56.0" cy="57.9" r="3.5" fill="#16a34a"><title>GPU, production @ 0: 346.4</title></circle>
+<text x="56.0" y="49.9" class="val" text-anchor="middle">346.4</text>
+<circle cx="127.0" cy="117.6" r="3.5" fill="#16a34a"><title>GPU, production @ 2K: 232.7</title></circle>
+<text x="127.0" y="109.6" class="val" text-anchor="middle">232.7</text>
+<circle cx="198.0" cy="143.6" r="3.5" fill="#16a34a"><title>GPU, production @ 4K: 183.4</title></circle>
+<text x="198.0" y="135.6" class="val" text-anchor="middle">183.4</text>
+<circle cx="340.0" cy="172.2" r="3.5" fill="#16a34a"><title>GPU, production @ 8K: 128.9</title></circle>
+<text x="340.0" y="164.2" class="val" text-anchor="middle">128.9</text>
+<circle cx="624.0" cy="197.5" r="3.5" fill="#16a34a"><title>GPU, production @ 16K: 80.8</title></circle>
+<text x="624.0" y="189.5" class="val" text-anchor="middle">80.8</text>
+<rect x="56" y="286" width="10" height="10" fill="#6b7280"/>
+<text x="70" y="295" class="ax">CPU, 8 threads</text>
+<rect x="176" y="286" width="10" height="10" fill="#16a34a"/>
+<text x="190" y="295" class="ax">GPU, production</text>
+</svg></div><div class="card"><svg viewBox="0 0 640 300" class="chart" role="img" aria-label="Generation speed as the context fills (tg128 at depth)">
+<text x="56" y="20" class="ct">Generation speed as the context fills (tg128 at depth)</text>
+<line x1="56" x2="624" y1="240.0" y2="240.0" class="grid"/>
+<text x="50" y="244.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="189.0" y2="189.0" class="grid"/>
+<text x="50" y="193.0" class="ax" text-anchor="end">11</text>
+<line x1="56" x2="624" y1="138.0" y2="138.0" class="grid"/>
+<text x="50" y="142.0" class="ax" text-anchor="end">23</text>
+<line x1="56" x2="624" y1="87.0" y2="87.0" class="grid"/>
+<text x="50" y="91.0" class="ax" text-anchor="end">34</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">46</text>
+<text x="14" y="138.0" class="ax" transform="rotate(-90 14 138.0)" text-anchor="middle">tok/s</text>
+<text x="56.0" y="256" class="ax" text-anchor="middle">0</text>
+<text x="127.0" y="256" class="ax" text-anchor="middle">2K</text>
+<text x="198.0" y="256" class="ax" text-anchor="middle">4K</text>
+<text x="340.0" y="256" class="ax" text-anchor="middle">8K</text>
+<text x="624.0" y="256" class="ax" text-anchor="middle">16K</text>
+<text x="340.0" y="274" class="ax" text-anchor="middle">tokens already in context</text>
+<polyline fill="none" stroke="#6b7280" stroke-width="2.2" points="56.0,193.2 127.0,207.5 198.0,216.4"/>
+<circle cx="56.0" cy="193.2" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 0: 10.5</title></circle>
+<text x="56.0" y="185.2" class="val" text-anchor="middle">10.5</text>
+<circle cx="127.0" cy="207.5" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 2K: 7.3</title></circle>
+<text x="127.0" y="199.5" class="val" text-anchor="middle">7.3</text>
+<circle cx="198.0" cy="216.4" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 4K: 5.3</title></circle>
+<text x="198.0" y="208.4" class="val" text-anchor="middle">5.3</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="56.0,57.9 127.0,91.3 198.0,105.1 340.0,126.4 624.0,153.2"/>
+<circle cx="56.0" cy="57.9" r="3.5" fill="#16a34a"><title>GPU, production @ 0: 40.9</title></circle>
+<text x="56.0" y="49.9" class="val" text-anchor="middle">40.9</text>
+<circle cx="127.0" cy="91.3" r="3.5" fill="#16a34a"><title>GPU, production @ 2K: 33.4</title></circle>
+<text x="127.0" y="83.3" class="val" text-anchor="middle">33.4</text>
+<circle cx="198.0" cy="105.1" r="3.5" fill="#16a34a"><title>GPU, production @ 4K: 30.3</title></circle>
+<text x="198.0" y="97.1" class="val" text-anchor="middle">30.3</text>
+<circle cx="340.0" cy="126.4" r="3.5" fill="#16a34a"><title>GPU, production @ 8K: 25.5</title></circle>
+<text x="340.0" y="118.4" class="val" text-anchor="middle">25.5</text>
+<circle cx="624.0" cy="153.2" r="3.5" fill="#16a34a"><title>GPU, production @ 16K: 19.5</title></circle>
+<text x="624.0" y="145.2" class="val" text-anchor="middle">19.5</text>
+<rect x="56" y="286" width="10" height="10" fill="#6b7280"/>
+<text x="70" y="295" class="ax">CPU, 8 threads</text>
+<rect x="176" y="286" width="10" height="10" fill="#16a34a"/>
+<text x="190" y="295" class="ax">GPU, production</text>
+</svg></div><div class="card"><svg viewBox="0 0 640 300" class="chart" role="img" aria-label="CPU thread scaling (Jaguar, 8 cores)">
+<text x="56" y="20" class="ct">CPU thread scaling (Jaguar, 8 cores)</text>
+<line x1="56" x2="624" y1="244.0" y2="244.0" class="grid"/>
+<text x="50" y="248.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="192.0" y2="192.0" class="grid"/>
+<text x="50" y="196.0" class="ax" text-anchor="end">10</text>
+<line x1="56" x2="624" y1="140.0" y2="140.0" class="grid"/>
+<text x="50" y="144.0" class="ax" text-anchor="end">19</text>
+<line x1="56" x2="624" y1="88.0" y2="88.0" class="grid"/>
+<text x="50" y="92.0" class="ax" text-anchor="end">29</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">39</text>
+<text x="14" y="140.0" class="ax" transform="rotate(-90 14 140.0)" text-anchor="middle">tok/s</text>
+<rect x="73.8" y="193.3" width="50.2" height="50.7" fill="#6b7280" rx="2"><title>pp512 · 2 threads: 9.5 tok/s</title></rect>
+<text x="98.9" y="189.3" class="val" text-anchor="middle">9.5</text>
+<rect x="127.0" y="223.2" width="50.2" height="20.8" fill="#2563eb" rx="2"><title>tg128 · 2 threads: 3.9 tok/s</title></rect>
+<text x="152.1" y="219.2" class="val" text-anchor="middle">3.9</text>
+<text x="127.0" y="262" class="ax" text-anchor="middle">2 threads</text>
+<rect x="215.8" y="143.7" width="50.2" height="100.3" fill="#6b7280" rx="2"><title>pp512 · 4 threads: 18.8 tok/s</title></rect>
+<text x="240.9" y="139.7" class="val" text-anchor="middle">18.8</text>
+<rect x="269.0" y="205.1" width="50.2" height="38.9" fill="#2563eb" rx="2"><title>tg128 · 4 threads: 7.3 tok/s</title></rect>
+<text x="294.1" y="201.1" class="val" text-anchor="middle">7.3</text>
+<text x="269.0" y="262" class="ax" text-anchor="middle">4 threads</text>
+<rect x="357.8" y="105.8" width="50.2" height="138.2" fill="#6b7280" rx="2"><title>pp512 · 6 threads: 25.9 tok/s</title></rect>
+<text x="382.9" y="101.8" class="val" text-anchor="middle">25.9</text>
+<rect x="411.0" y="191.2" width="50.2" height="52.8" fill="#2563eb" rx="2"><title>tg128 · 6 threads: 9.9 tok/s</title></rect>
+<text x="436.1" y="187.2" class="val" text-anchor="middle">9.9</text>
+<text x="411.0" y="262" class="ax" text-anchor="middle">6 threads</text>
+<rect x="499.8" y="63.1" width="50.2" height="180.9" fill="#6b7280" rx="2"><title>pp512 · 8 threads: 33.9 tok/s</title></rect>
+<text x="524.9" y="59.1" class="val" text-anchor="middle">33.9</text>
+<rect x="553.0" y="183.7" width="50.2" height="60.3" fill="#2563eb" rx="2"><title>tg128 · 8 threads: 11.3 tok/s</title></rect>
+<text x="578.1" y="179.7" class="val" text-anchor="middle">11.3</text>
+<text x="553.0" y="262" class="ax" text-anchor="middle">8 threads</text>
+<rect x="56" y="282" width="10" height="10" fill="#6b7280"/>
+<text x="70" y="291" class="ax">pp512</text>
+<rect x="113" y="282" width="10" height="10" fill="#2563eb"/>
+<text x="127" y="291" class="ax">tg128</text>
+</svg></div><div class="card"><svg viewBox="0 0 640 300" class="chart" role="img" aria-label="GPU prompt reading vs prompt length (production config)">
+<text x="56" y="20" class="ct">GPU prompt reading vs prompt length (production config)</text>
+<line x1="56" x2="624" y1="240.0" y2="240.0" class="grid"/>
+<text x="50" y="244.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="189.0" y2="189.0" class="grid"/>
+<text x="50" y="193.0" class="ax" text-anchor="end">98</text>
+<line x1="56" x2="624" y1="138.0" y2="138.0" class="grid"/>
+<text x="50" y="142.0" class="ax" text-anchor="end">195</text>
+<line x1="56" x2="624" y1="87.0" y2="87.0" class="grid"/>
+<text x="50" y="91.0" class="ax" text-anchor="end">293</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">391</text>
+<text x="14" y="138.0" class="ax" transform="rotate(-90 14 138.0)" text-anchor="middle">tok/s</text>
+<text x="56.0" y="256" class="ax" text-anchor="middle">64</text>
+<text x="93.9" y="256" class="ax" text-anchor="middle">128</text>
+<text x="169.6" y="256" class="ax" text-anchor="middle">256</text>
+<text x="321.1" y="256" class="ax" text-anchor="middle">512</text>
+<text x="624.0" y="256" class="ax" text-anchor="middle">1024</text>
+<text x="340.0" y="274" class="ax" text-anchor="middle">prompt tokens</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="56.0,72.0 93.9,62.8 169.6,57.9 321.1,59.2 624.0,74.0"/>
+<circle cx="56.0" cy="72.0" r="3.5" fill="#2563eb"><title>GPU, production @ 64: 321.7</title></circle>
+<text x="56.0" y="64.0" class="val" text-anchor="middle">321.7</text>
+<circle cx="93.9" cy="62.8" r="3.5" fill="#2563eb"><title>GPU, production @ 128: 339.3</title></circle>
+<text x="93.9" y="54.8" class="val" text-anchor="middle">339.3</text>
+<circle cx="169.6" cy="57.9" r="3.5" fill="#2563eb"><title>GPU, production @ 256: 348.7</title></circle>
+<text x="169.6" y="49.9" class="val" text-anchor="middle">348.7</text>
+<circle cx="321.1" cy="59.2" r="3.5" fill="#2563eb"><title>GPU, production @ 512: 346.2</title></circle>
+<text x="321.1" y="51.2" class="val" text-anchor="middle">346.2</text>
+<circle cx="624.0" cy="74.0" r="3.5" fill="#2563eb"><title>GPU, production @ 1024: 317.8</title></circle>
+<text x="624.0" y="66.0" class="val" text-anchor="middle">317.8</text>
+<rect x="56" y="286" width="10" height="10" fill="#2563eb"/>
+<text x="70" y="295" class="ax">GPU, production</text>
+</svg></div><div class="card"><svg viewBox="0 0 640 300" class="chart" role="img" aria-label="One Hermes agent turn (14,947-token prompt) — time in seconds">
+<text x="56" y="20" class="ct">One Hermes agent turn (14,947-token prompt) — time in seconds</text>
+<line x1="56" x2="624" y1="244.0" y2="244.0" class="grid"/>
+<text x="50" y="248.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="192.0" y2="192.0" class="grid"/>
+<text x="50" y="196.0" class="ax" text-anchor="end">122</text>
+<line x1="56" x2="624" y1="140.0" y2="140.0" class="grid"/>
+<text x="50" y="144.0" class="ax" text-anchor="end">244</text>
+<line x1="56" x2="624" y1="88.0" y2="88.0" class="grid"/>
+<text x="50" y="92.0" class="ax" text-anchor="end">366</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">488</text>
+<text x="14" y="140.0" class="ax" transform="rotate(-90 14 140.0)" text-anchor="middle">seconds</text>
+<rect x="91.5" y="63.1" width="103.5" height="180.9" fill="#6b7280" rx="2"><title>CPU (did not finish: 8,192 tokens after 424 s) · Prompt processing: 424.2 seconds</title></rect>
+<text x="143.2" y="59.1" class="val" text-anchor="middle">424.2</text>
+<rect x="198.0" y="197.4" width="103.5" height="46.6" fill="#2563eb" rx="2"><title>GPU (measured) · Prompt processing: 109.2 seconds</title></rect>
+<text x="249.8" y="193.4" class="val" text-anchor="middle">109.2</text>
+<text x="198.0" y="262" class="ax" text-anchor="middle">Prompt processing</text>
+<rect x="482.0" y="190.7" width="103.5" height="53.3" fill="#2563eb" rx="2"><title>GPU (measured) · Whole turn: 125 seconds</title></rect>
+<text x="533.8" y="186.7" class="val" text-anchor="middle">125</text>
+<text x="482.0" y="262" class="ax" text-anchor="middle">Whole turn</text>
+<rect x="56" y="282" width="10" height="10" fill="#6b7280"/>
+<text x="70" y="291" class="ax">CPU (did not finish: 8,192 tokens after 424 s)</text>
+<rect x="400" y="282" width="10" height="10" fill="#2563eb"/>
+<text x="414" y="291" class="ax">GPU (measured)</text>
+</svg></div><div class="card"><svg viewBox="0 0 640 300" class="chart" role="img" aria-label="APU temperature during the benchmark (fan pinned at full speed)">
+<text x="56" y="20" class="ct">APU temperature during the benchmark (fan pinned at full speed)</text>
+<rect x="56.0" y="36" width="14.1" height="204" fill="#a3a3a3" opacity="0.13"><title>idle</title></rect>
+<rect x="70.1" y="36" width="205.2" height="204" fill="#6b7280" opacity="0.13"><title>cpu</title></rect>
+<rect x="275.4" y="36" width="8.5" height="204" fill="#16a34a" opacity="0.13"><title>cooldown</title></rect>
+<rect x="283.8" y="36" width="14.1" height="204" fill="#2563eb" opacity="0.13"><title>gpu</title></rect>
+<rect x="298.0" y="36" width="8.1" height="204" fill="#16a34a" opacity="0.13"><title>cooldown</title></rect>
+<rect x="306.1" y="36" width="109.9" height="204" fill="#2563eb" opacity="0.13"><title>gpu</title></rect>
+<rect x="415.9" y="36" width="8.1" height="204" fill="#16a34a" opacity="0.13"><title>cooldown</title></rect>
+<rect x="424.0" y="36" width="16.2" height="204" fill="#2563eb" opacity="0.13"><title>gpu</title></rect>
+<rect x="440.2" y="36" width="8.5" height="204" fill="#16a34a" opacity="0.13"><title>cooldown</title></rect>
+<rect x="448.7" y="36" width="165.2" height="204" fill="#6b7280" opacity="0.13"><title>cpu</title></rect>
+<rect x="613.9" y="36" width="8.1" height="204" fill="#16a34a" opacity="0.13"><title>cooldown</title></rect>
+<rect x="622.0" y="36" width="2.0" height="204" fill="#a3a3a3" opacity="0.13"><title>done</title></rect>
+<line x1="56" x2="624" y1="240.0" y2="240.0" class="grid"/>
+<text x="50" y="244.0" class="ax" text-anchor="end">44</text>
+<line x1="56" x2="624" y1="189.0" y2="189.0" class="grid"/>
+<text x="50" y="193.0" class="ax" text-anchor="end">49</text>
+<line x1="56" x2="624" y1="138.0" y2="138.0" class="grid"/>
+<text x="50" y="142.0" class="ax" text-anchor="end">54</text>
+<line x1="56" x2="624" y1="87.0" y2="87.0" class="grid"/>
+<text x="50" y="91.0" class="ax" text-anchor="end">60</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">65</text>
+<text x="14" y="138.0" class="ax" transform="rotate(-90 14 138.0)" text-anchor="middle">°C</text>
+<text x="56.0" y="256" class="ax" text-anchor="middle">0</text>
+<text x="149.3" y="256" class="ax" text-anchor="middle">4</text>
+<text x="245.1" y="256" class="ax" text-anchor="middle">8</text>
+<text x="338.8" y="256" class="ax" text-anchor="middle">12</text>
+<text x="434.1" y="256" class="ax" text-anchor="middle">16</text>
+<text x="528.3" y="256" class="ax" text-anchor="middle">19</text>
+<text x="624.0" y="256" class="ax" text-anchor="middle">23</text>
+<text x="340.0" y="274" class="ax" text-anchor="middle">minutes (grey bands = CPU runs, blue = GPU runs, green = cooldown)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="56.0,65.1 58.0,65.1 60.0,74.9 62.1,84.6 64.1,84.6 66.1,94.3 68.1,104.0 70.1,113.7 72.2,113.7 74.2,123.4 76.2,123.4 78.2,133.1 80.2,142.9 82.3,142.9 84.3,142.9 86.3,152.6 88.3,152.6 90.3,152.6 92.4,162.3 94.4,162.3 96.4,162.3 98.4,162.3 100.4,162.3 102.5,172.0 104.5,172.0 106.9,172.0 108.9,172.0 110.9,172.0 113.0,172.0 115.0,172.0 117.0,172.0 119.0,181.7 121.0,181.7 123.1,181.7 125.1,181.7 127.1,181.7 129.1,181.7 131.1,181.7 133.2,181.7 135.2,181.7 137.2,181.7 139.2,181.7 141.2,181.7 143.3,181.7 145.3,181.7 147.3,181.7 149.3,181.7 151.3,181.7 153.4,181.7 155.4,191.4 157.4,191.4 159.4,191.4 161.4,191.4 163.5,191.4 165.5,191.4 167.5,181.7 169.5,181.7 171.5,181.7 173.6,181.7 176.0,181.7 178.0,181.7 180.0,181.7 182.0,181.7 184.1,181.7 186.1,181.7 188.1,181.7 190.1,181.7 192.1,181.7 194.2,181.7 196.2,181.7 198.2,181.7 200.2,181.7 202.2,181.7 204.3,181.7 206.3,181.7 208.3,181.7 210.3,181.7 212.3,181.7 214.4,181.7 216.4,181.7 218.4,181.7 220.4,181.7 222.4,181.7 224.5,181.7 226.5,181.7 228.5,181.7 230.5,181.7 232.5,181.7 234.6,181.7 236.6,181.7 238.6,181.7 240.6,181.7 243.0,181.7 245.1,181.7 247.1,181.7 249.1,181.7 251.1,172.0 253.1,172.0 255.2,172.0 257.2,172.0 259.2,172.0 261.2,172.0 263.2,172.0 265.3,172.0 267.3,172.0 269.3,172.0 271.3,172.0 273.3,172.0 275.4,191.4 277.8,201.1 279.8,201.1 281.8,201.1 283.8,201.1 285.9,201.1 287.9,201.1 289.9,201.1 291.9,201.1 293.9,104.0 296.0,123.4 298.0,142.9 300.0,191.4 302.0,201.1 304.0,201.1 306.1,201.1 308.1,201.1 310.1,201.1 312.1,201.1 314.1,201.1 316.2,152.6 318.2,123.4 320.2,113.7 322.2,142.9 324.2,113.7 326.3,104.0 328.3,113.7 330.3,113.7 332.3,133.1 334.7,123.4 336.8,104.0 338.8,104.0 340.8,104.0 342.8,113.7 344.8,113.7 346.9,113.7 348.9,113.7 350.9,113.7 352.9,123.4 354.9,133.1 357.0,123.4 359.0,104.0 361.0,104.0 363.0,104.0 365.0,104.0 367.1,113.7 369.1,113.7 371.1,113.7 373.1,113.7 375.1,113.7 377.2,113.7 379.2,113.7 381.2,123.4 383.2,123.4 385.2,123.4 387.3,123.4 389.3,123.4 391.3,123.4 393.3,123.4 395.3,123.4 397.4,123.4 399.4,123.4 401.4,123.4 403.4,123.4 405.8,123.4 407.9,142.9 409.9,123.4 411.9,142.9 413.9,162.3 415.9,181.7 418.0,191.4 420.0,191.4 422.0,191.4 424.0,191.4 426.0,191.4 428.1,201.1 430.1,201.1 432.1,162.3 434.1,104.0 436.1,104.0 438.2,94.3 440.2,162.3 442.6,191.4 444.6,191.4 446.7,201.1 448.7,201.1 450.7,201.1 452.7,181.7 454.7,181.7 456.8,181.7 458.8,181.7 460.8,181.7 462.8,172.0 464.8,172.0 466.9,181.7 468.9,172.0 470.9,172.0 472.9,172.0 474.9,172.0 477.0,181.7 479.0,172.0 481.0,172.0 483.0,172.0 485.0,172.0 487.5,181.7 489.5,181.7 491.5,181.7 493.5,181.7 495.5,181.7 497.6,181.7 499.6,181.7 501.6,181.7 503.6,181.7 505.6,181.7 507.7,181.7 509.7,181.7 511.7,181.7 513.7,181.7 515.7,181.7 517.8,181.7 519.8,181.7 521.8,181.7 523.8,181.7 525.8,181.7 528.3,181.7 530.3,181.7 532.3,181.7 534.3,181.7 536.3,181.7 538.4,181.7 540.4,181.7 542.4,181.7 544.4,181.7 546.4,181.7 548.5,181.7 550.5,181.7 552.5,181.7 554.5,181.7 556.5,181.7 558.6,181.7 560.6,181.7 562.6,181.7 565.0,181.7 567.0,181.7 569.1,181.7 571.1,181.7 573.1,181.7 575.1,181.7 577.1,181.7 579.2,181.7 581.2,181.7 583.2,181.7 585.2,181.7 587.2,181.7 589.3,181.7 591.3,181.7 593.3,181.7 595.3,181.7 597.3,181.7 599.4,181.7 601.4,181.7 603.4,181.7 605.8,181.7 607.8,181.7 609.9,181.7 611.9,181.7 613.9,201.1 615.9,210.9 617.9,210.9 620.0,210.9 622.0,210.9 624.0,210.9"/>
+<rect x="56" y="286" width="10" height="10" fill="#2563eb"/>
+<text x="70" y="295" class="ax">APU °C</text>
+</svg></div>
+</div>
+
+<h2>Raw results</h2>
+<h3>CPU thread scaling</h3><table><tr><th>Backend</th><th>Threads</th><th>Flash attn</th><th>KV (K/V)</th><th>Test</th><th>Depth</th><th>tok/s</th><th>± stdev</th></tr>
+<tr><td>CPU</td><td>2</td><td>on</td><td>f16/f16</td><td>pp512</td><td>0</td><td><b>9.5</b></td><td>0.01</td></tr>
+<tr><td>CPU</td><td>2</td><td>on</td><td>f16/f16</td><td>tg128</td><td>0</td><td><b>3.9</b></td><td>0.00</td></tr>
+<tr><td>CPU</td><td>4</td><td>on</td><td>f16/f16</td><td>pp512</td><td>0</td><td><b>18.8</b></td><td>0.03</td></tr>
+<tr><td>CPU</td><td>4</td><td>on</td><td>f16/f16</td><td>tg128</td><td>0</td><td><b>7.3</b></td><td>0.01</td></tr>
+<tr><td>CPU</td><td>6</td><td>on</td><td>f16/f16</td><td>pp512</td><td>0</td><td><b>25.9</b></td><td>0.52</td></tr>
+<tr><td>CPU</td><td>6</td><td>on</td><td>f16/f16</td><td>tg128</td><td>0</td><td><b>9.9</b></td><td>0.00</td></tr>
+<tr><td>CPU</td><td>8</td><td>on</td><td>f16/f16</td><td>pp512</td><td>0</td><td><b>33.9</b></td><td>0.02</td></tr>
+<tr><td>CPU</td><td>8</td><td>on</td><td>f16/f16</td><td>tg128</td><td>0</td><td><b>11.3</b></td><td>0.87</td></tr>
+</table>
+<h3>GPU — flash attention off, f16 KV</h3><table><tr><th>Backend</th><th>Threads</th><th>Flash attn</th><th>KV (K/V)</th><th>Test</th><th>Depth</th><th>tok/s</th><th>± stdev</th></tr>
+<tr><td>Vulkan</td><td>4</td><td>off</td><td>f16/f16</td><td>pp512</td><td>0</td><td><b>387.2</b></td><td>0.06</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>off</td><td>f16/f16</td><td>tg128</td><td>0</td><td><b>53.2</b></td><td>0.02</td></tr>
+</table>
+<h3>GPU — production config across context depth</h3><table><tr><th>Backend</th><th>Threads</th><th>Flash attn</th><th>KV (K/V)</th><th>Test</th><th>Depth</th><th>tok/s</th><th>± stdev</th></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>0</td><td><b>346.4</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>tg128</td><td>0</td><td><b>40.9</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>2048</td><td><b>232.7</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>tg128</td><td>2048</td><td><b>33.4</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>4096</td><td><b>183.4</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>tg128</td><td>4096</td><td><b>30.3</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>8192</td><td><b>128.9</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>tg128</td><td>8192</td><td><b>25.5</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>16384</td><td><b>80.8</b></td><td>0.00</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>tg128</td><td>16384</td><td><b>19.5</b></td><td>0.00</td></tr>
+</table>
+<h3>GPU — prompt length scaling</h3><table><tr><th>Backend</th><th>Threads</th><th>Flash attn</th><th>KV (K/V)</th><th>Test</th><th>Depth</th><th>tok/s</th><th>± stdev</th></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp64</td><td>0</td><td><b>321.7</b></td><td>0.02</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp128</td><td>0</td><td><b>339.3</b></td><td>0.03</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp256</td><td>0</td><td><b>348.7</b></td><td>0.07</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>0</td><td><b>346.2</b></td><td>0.01</td></tr>
+<tr><td>Vulkan</td><td>4</td><td>on</td><td>q8_0/q4_0</td><td>pp1024</td><td>0</td><td><b>317.8</b></td><td>0.01</td></tr>
+</table>
+<h3>CPU — across context depth</h3><table><tr><th>Backend</th><th>Threads</th><th>Flash attn</th><th>KV (K/V)</th><th>Test</th><th>Depth</th><th>tok/s</th><th>± stdev</th></tr>
+<tr><td>CPU</td><td>8</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>0</td><td><b>32.9</b></td><td>0.00</td></tr>
+<tr><td>CPU</td><td>8</td><td>on</td><td>q8_0/q4_0</td><td>tg128</td><td>0</td><td><b>10.5</b></td><td>0.00</td></tr>
+<tr><td>CPU</td><td>8</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>2048</td><td><b>24.2</b></td><td>0.00</td></tr>
+<tr><td>CPU</td><td>8</td><td>on</td><td>q8_0/q4_0</td><td>tg128</td><td>2048</td><td><b>7.3</b></td><td>0.00</td></tr>
+<tr><td>CPU</td><td>8</td><td>on</td><td>q8_0/q4_0</td><td>pp512</td><td>4096</td><td><b>19.2</b></td><td>0.00</td></tr>
+<tr><td>CPU</td><td>8</td><td>on</td><td>q8_0/q4_0</td><td>tg128</td><td>4096</td><td><b>5.3</b></td><td>0.00</td></tr>
+</table>
+
+<h2>System</h2>
+<table><tr><th>date</th><td>2026-12-25T18:40:53+00:00</td></tr><tr><th>kernel</th><td>7.3.3-Strawberry-General-ThinLTO+</td></tr><tr><th>cpu</th><td>AMD GL-B1 x8</td></tr><tr><th>mem_total_mib</th><td>5866</td></tr><tr><th>gtt_total_mib</th><td>5120</td></tr><tr><th>llama_commit</th><td>7b923e60af99239b876f33c192b736623ab573cf Wed Dec 16 12:23:06 2026 +0200</td></tr><tr><th>apiVersion</th><td>1.3.363</td></tr><tr><th>deviceName</th><td>AMD GL-B1 (RADV KAVERI)</td></tr><tr><th>driverInfo</th><td>Mesa 26.3.1</td></tr><tr><th>gpu_trouble</th><td>0</td></tr>
+<tr><th>peak GTT (GPU) use during runs</th><td>3209 MiB</td></tr>
+<tr><th>lowest MemAvailable during runs</th><td>720 MiB</td></tr></table>
+
+<h2>Method and caveats</h2>
+<ul>
+<li>Tool: <code>llama-bench</code> with JSON output; pp = prompt processing (reading), tg = token generation (writing). Repetitions: 1–3 per test as listed.</li>
+<li>GPU: Mesa 26.3.1 RADV with the PS4 three-fix patch (no FLAT, split 128-bit LDS, GFX queue only), <code>GGML_VK_PREFER_HOST_MEMORY=1</code>, all layers on the GPU.</li>
+<li>"Production" = the live server config: flash attention on, KV cache q8_0 keys / q4_0 values, required to fit Hermes' 64K context in the shared 5.7 GiB.</li>
+<li>CPU and GPU share one memory pool. The model server was stopped during the run and the fan was pinned at full speed.</li>
+<li>Hermes numbers come from live runs, not llama-bench: GPU turn 125 s (14,947-token prompt read at 137 tok/s, reply at 19.8 tok/s); the CPU turn was interrupted after reading 8,192 tokens in 424 s.</li>
+<li>Single console, single session. Treat ±5–10% differences as noise.</li>
+</ul>
+</main></body></html>

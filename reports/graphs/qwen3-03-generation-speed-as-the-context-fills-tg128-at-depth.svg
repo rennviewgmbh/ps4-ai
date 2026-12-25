@@ -1,0 +1,42 @@
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Generation speed as the context fills (tg128 at depth)"><style>.ct{font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111827}.ax{font:11px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#6b7280}.val{font:10.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111827}.grid{stroke:#e5e7eb;stroke-width:1}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="56" y="20" class="ct">Generation speed as the context fills (tg128 at depth)</text>
+<line x1="56" x2="624" y1="240.0" y2="240.0" class="grid"/>
+<text x="50" y="244.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="189.0" y2="189.0" class="grid"/>
+<text x="50" y="193.0" class="ax" text-anchor="end">11</text>
+<line x1="56" x2="624" y1="138.0" y2="138.0" class="grid"/>
+<text x="50" y="142.0" class="ax" text-anchor="end">23</text>
+<line x1="56" x2="624" y1="87.0" y2="87.0" class="grid"/>
+<text x="50" y="91.0" class="ax" text-anchor="end">34</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">46</text>
+<text x="14" y="138.0" class="ax" transform="rotate(-90 14 138.0)" text-anchor="middle">tok/s</text>
+<text x="56.0" y="256" class="ax" text-anchor="middle">0</text>
+<text x="127.0" y="256" class="ax" text-anchor="middle">2K</text>
+<text x="198.0" y="256" class="ax" text-anchor="middle">4K</text>
+<text x="340.0" y="256" class="ax" text-anchor="middle">8K</text>
+<text x="624.0" y="256" class="ax" text-anchor="middle">16K</text>
+<text x="340.0" y="274" class="ax" text-anchor="middle">tokens already in context</text>
+<polyline fill="none" stroke="#6b7280" stroke-width="2.2" points="56.0,193.2 127.0,207.5 198.0,216.4"/>
+<circle cx="56.0" cy="193.2" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 0: 10.5</title></circle>
+<text x="56.0" y="185.2" class="val" text-anchor="middle">10.5</text>
+<circle cx="127.0" cy="207.5" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 2K: 7.3</title></circle>
+<text x="127.0" y="199.5" class="val" text-anchor="middle">7.3</text>
+<circle cx="198.0" cy="216.4" r="3.5" fill="#6b7280"><title>CPU, 8 threads @ 4K: 5.3</title></circle>
+<text x="198.0" y="208.4" class="val" text-anchor="middle">5.3</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.2" points="56.0,57.9 127.0,91.3 198.0,105.1 340.0,126.4 624.0,153.2"/>
+<circle cx="56.0" cy="57.9" r="3.5" fill="#16a34a"><title>GPU, production @ 0: 40.9</title></circle>
+<text x="56.0" y="49.9" class="val" text-anchor="middle">40.9</text>
+<circle cx="127.0" cy="91.3" r="3.5" fill="#16a34a"><title>GPU, production @ 2K: 33.4</title></circle>
+<text x="127.0" y="83.3" class="val" text-anchor="middle">33.4</text>
+<circle cx="198.0" cy="105.1" r="3.5" fill="#16a34a"><title>GPU, production @ 4K: 30.3</title></circle>
+<text x="198.0" y="97.1" class="val" text-anchor="middle">30.3</text>
+<circle cx="340.0" cy="126.4" r="3.5" fill="#16a34a"><title>GPU, production @ 8K: 25.5</title></circle>
+<text x="340.0" y="118.4" class="val" text-anchor="middle">25.5</text>
+<circle cx="624.0" cy="153.2" r="3.5" fill="#16a34a"><title>GPU, production @ 16K: 19.5</title></circle>
+<text x="624.0" y="145.2" class="val" text-anchor="middle">19.5</text>
+<rect x="56" y="286" width="10" height="10" fill="#6b7280"/>
+<text x="70" y="295" class="ax">CPU, 8 threads</text>
+<rect x="176" y="286" width="10" height="10" fill="#16a34a"/>
+<text x="190" y="295" class="ax">GPU, production</text>
+</svg>

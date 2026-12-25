@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GPU prompt reading vs prompt length (production config)"><style>.ct{font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111827}.ax{font:11px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#6b7280}.val{font:10.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111827}.grid{stroke:#e5e7eb;stroke-width:1}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="56" y="20" class="ct">GPU prompt reading vs prompt length (production config)</text>
+<line x1="56" x2="624" y1="240.0" y2="240.0" class="grid"/>
+<text x="50" y="244.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="189.0" y2="189.0" class="grid"/>
+<text x="50" y="193.0" class="ax" text-anchor="end">98</text>
+<line x1="56" x2="624" y1="138.0" y2="138.0" class="grid"/>
+<text x="50" y="142.0" class="ax" text-anchor="end">195</text>
+<line x1="56" x2="624" y1="87.0" y2="87.0" class="grid"/>
+<text x="50" y="91.0" class="ax" text-anchor="end">293</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">391</text>
+<text x="14" y="138.0" class="ax" transform="rotate(-90 14 138.0)" text-anchor="middle">tok/s</text>
+<text x="56.0" y="256" class="ax" text-anchor="middle">64</text>
+<text x="93.9" y="256" class="ax" text-anchor="middle">128</text>
+<text x="169.6" y="256" class="ax" text-anchor="middle">256</text>
+<text x="321.1" y="256" class="ax" text-anchor="middle">512</text>
+<text x="624.0" y="256" class="ax" text-anchor="middle">1024</text>
+<text x="340.0" y="274" class="ax" text-anchor="middle">prompt tokens</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="56.0,72.0 93.9,62.8 169.6,57.9 321.1,59.2 624.0,74.0"/>
+<circle cx="56.0" cy="72.0" r="3.5" fill="#2563eb"><title>GPU, production @ 64: 321.7</title></circle>
+<text x="56.0" y="64.0" class="val" text-anchor="middle">321.7</text>
+<circle cx="93.9" cy="62.8" r="3.5" fill="#2563eb"><title>GPU, production @ 128: 339.3</title></circle>
+<text x="93.9" y="54.8" class="val" text-anchor="middle">339.3</text>
+<circle cx="169.6" cy="57.9" r="3.5" fill="#2563eb"><title>GPU, production @ 256: 348.7</title></circle>
+<text x="169.6" y="49.9" class="val" text-anchor="middle">348.7</text>
+<circle cx="321.1" cy="59.2" r="3.5" fill="#2563eb"><title>GPU, production @ 512: 346.2</title></circle>
+<text x="321.1" y="51.2" class="val" text-anchor="middle">346.2</text>
+<circle cx="624.0" cy="74.0" r="3.5" fill="#2563eb"><title>GPU, production @ 1024: 317.8</title></circle>
+<text x="624.0" y="66.0" class="val" text-anchor="middle">317.8</text>
+<rect x="56" y="286" width="10" height="10" fill="#2563eb"/>
+<text x="70" y="295" class="ax">GPU, production</text>
+</svg>

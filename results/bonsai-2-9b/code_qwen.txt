@@ -1,0 +1,4 @@
+qwen3-1.7b                   intervals   7/9    103 tok    4.1s  FAIL [[1, 2], [3, 4], [5, 7]] -> [[1, 2], [3, 4], [5, 7]], want [[1, 2], [3, 4], [5, 7]]
+qwen3-1.7b                   expr        0/14   549 tok   14.7s  FAIL '1 + 2' -> UnboundLocalError("cannot access local variable 'idx' where it is not asso
+qwen3-1.7b                   lru         9/9    197 tok    5.5s  
+qwen3-1.7b                   TOTAL      16/32

@@ -1,0 +1,28 @@
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Memory with the 64K context (GPU GTT, GiB)"><style>.ct{font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111827}.ax{font:11px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#6b7280}.val{font:10.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111827}.grid{stroke:#e5e7eb;stroke-width:1}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="56" y="20" class="ct">Memory with the 64K context (GPU GTT, GiB)</text>
+<line x1="56" x2="624" y1="244.0" y2="244.0" class="grid"/>
+<text x="50" y="248.0" class="ax" text-anchor="end">0</text>
+<line x1="56" x2="624" y1="192.0" y2="192.0" class="grid"/>
+<text x="50" y="196.0" class="ax" text-anchor="end">1</text>
+<line x1="56" x2="624" y1="140.0" y2="140.0" class="grid"/>
+<text x="50" y="144.0" class="ax" text-anchor="end">3</text>
+<line x1="56" x2="624" y1="88.0" y2="88.0" class="grid"/>
+<text x="50" y="92.0" class="ax" text-anchor="end">4</text>
+<line x1="56" x2="624" y1="36.0" y2="36.0" class="grid"/>
+<text x="50" y="40.0" class="ax" text-anchor="end">5</text>
+<text x="14" y="140.0" class="ax" transform="rotate(-90 14 140.0)" text-anchor="middle">GiB</text>
+<rect x="91.5" y="88.2" width="103.5" height="155.8" fill="#6b7280" rx="2"><title>Bonsai-2-9B · GPU memory used: 3.79 GiB</title></rect>
+<text x="143.2" y="84.2" class="val" text-anchor="middle">3.79</text>
+<rect x="198.0" y="63.1" width="103.5" height="180.9" fill="#2563eb" rx="2"><title>Qwen3-1.7B · GPU memory used: 4.4 GiB</title></rect>
+<text x="249.8" y="59.1" class="val" text-anchor="middle">4.4</text>
+<text x="198.0" y="262" class="ax" text-anchor="middle">GPU memory used</text>
+<rect x="375.5" y="182.3" width="103.5" height="61.7" fill="#6b7280" rx="2"><title>Bonsai-2-9B · Left for the system: 1.5 GiB</title></rect>
+<text x="427.2" y="178.3" class="val" text-anchor="middle">1.5</text>
+<rect x="482.0" y="207.0" width="103.5" height="37.0" fill="#2563eb" rx="2"><title>Qwen3-1.7B · Left for the system: 0.9 GiB</title></rect>
+<text x="533.8" y="203.0" class="val" text-anchor="middle">0.9</text>
+<text x="482.0" y="262" class="ax" text-anchor="middle">Left for the system</text>
+<rect x="56" y="282" width="10" height="10" fill="#6b7280"/>
+<text x="70" y="291" class="ax">Bonsai-2-9B</text>
+<rect x="155" y="282" width="10" height="10" fill="#2563eb"/>
+<text x="169" y="291" class="ax">Qwen3-1.7B</text>
+</svg>

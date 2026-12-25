@@ -1,0 +1,31 @@
+[Unit]
+Description=llama.cpp server - Ternary-Bonsai-2-9B PQ2_0 on the PS4 GPU (patched RADV, PrismML fork)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+# LLAMA_API_KEY=<random hex>; create with: umask 077; printf 'LLAMA_API_KEY=%s\n' "$(openssl rand -hex 24)" > /etc/llama-server.env
+EnvironmentFile=/etc/llama-server.env
+# Use the compute-patched RADV; override BOTH variables (the rootfs sets VK_DRIVER_FILES globally).
+Environment=VK_ICD_FILENAMES=/opt/mesa-ps4-compute/share/vulkan/icd.d/radeon_icd.x86_64.json
+Environment=VK_DRIVER_FILES=/opt/mesa-ps4-compute/share/vulkan/icd.d/radeon_icd.x86_64.json
+# Weights in host-visible write-combined memory: much faster generation on this GPU.
+Environment=GGML_VK_PREFER_HOST_MEMORY=1
+# 64K context (Hermes Agent minimum). Hybrid model: only 8 of 32 layers keep a KV cache,
+# so q8_0 KV for 64K is ~1.06 GiB. Native context is 262K; no rope scaling needed.
+ExecStart=/opt/llm/llama.cpp-prism/build-vk/bin/llama-server -m /opt/llm/models/Ternary-Bonsai-2-9B-PQ2_0.gguf --alias bonsai-2-9b -ngl 99 -t 4 -np 1 -c 65536 -fa on -ctk q8_0 -ctv q8_0 --jinja --host 0.0.0.0 --port 8080 --api-key ${LLAMA_API_KEY}
+Restart=on-failure
+RestartSec=10
+Nice=5
+DynamicUser=yes
+SupplementaryGroups=render video
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+# No MemoryMax: GPU (GTT) pages are kernel allocations and are not charged to the cgroup.
+
+[Install]
+WantedBy=multi-user.target

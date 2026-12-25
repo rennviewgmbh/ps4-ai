@@ -1,0 +1,6 @@
+gpu_trouble_start=0
+bonsai_fa0 exit=0
+bonsai_prod_depth exit=0
+bonsai_prod_pp exit=0
+gpu_trouble_end=0
+server=active fan_curve=active

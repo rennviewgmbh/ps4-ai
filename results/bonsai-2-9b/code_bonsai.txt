@@ -1,0 +1,4 @@
+bonsai-2-9b                  intervals   9/9    183 tok   15.4s  
+bonsai-2-9b                  expr        4/14   609 tok   45.7s  FAIL '1 + 2' -> 1, want 3
+bonsai-2-9b                  lru         9/9    186 tok   15.1s  
+bonsai-2-9b                  TOTAL      22/32

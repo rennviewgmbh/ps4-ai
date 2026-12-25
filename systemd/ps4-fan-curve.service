@@ -1,0 +1,13 @@
+[Unit]
+Description=PS4 fan curve while llama-server runs
+BindsTo=llama-server.service
+After=llama-server.service
+
+[Service]
+ExecStart=/usr/local/sbin/ps4-fan-curve.sh
+ExecStopPost=/bin/sh -c 'for f in /sys/devices/platform/ps4-fan/hwmon/hwmon*/temp1_crit; do echo 75000 > "$f"; done'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=llama-server.service

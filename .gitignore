@@ -1,0 +1,18 @@
+# Never commit secrets or local state
+.env
+*.env
+!systemd/llama-server.env.example
+secrets/
+*.key
+*.pem
+id_*
+# Models are downloaded, not committed
+*.gguf
+*.gguf.part
+# Build trees and caches
+build/
+build-vk/
+__pycache__/
+*.pyc
+.venv/
+venv/

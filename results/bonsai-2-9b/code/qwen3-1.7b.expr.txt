@@ -1,0 +1,74 @@
+```python
+def eval_expr(s):
+    def parse_expression():
+        # Parse a single expression (expression can include +, -, *, /, and parentheses)
+        # Returns the evaluated value and the index in the string
+        val, idx = parse_term()
+        while idx < len(s) and s[idx] in "+-*/":
+            op = s[idx]
+            idx += 1
+            if op == "+":
+                val, idx = add(val, parse_term())
+            elif op == "-":
+                val, idx = subtract(val, parse_term())
+            elif op == "*":
+                val, idx = multiply(val, parse_term())
+            elif op == "/":
+                val, idx = divide(val, parse_term())
+        return val, idx
+
+    def parse_term():
+        # Parse a single term (term can include * and /)
+        # Returns the evaluated value and the index in the string
+        val, idx = parse_factor()
+        while idx < len(s) and s[idx] in "*/":
+            op = s[idx]
+            idx += 1
+            if op == "*":
+                val, idx = multiply(val, parse_factor())
+            elif op == "/":
+                val, idx = divide(val, parse_factor())
+        return val, idx
+
+    def parse_factor():
+        # Parse a single factor (factor can be a number, '-', or (expression))
+        # Returns the evaluated value and the index in the string
+        if s[idx] == '(':
+            idx += 1
+            val, idx = parse_expression()
+            if s[idx] != ')':
+                raise ValueError("Mismatched parentheses")
+            idx += 1
+            return val, idx
+        elif s[idx] in "0123456789":
+            # Parse a number
+            num = 0
+            while idx < len(s) and s[idx].isdigit():
+                num = num * 10 + int(s[idx])
+                idx += 1
+            return num, idx
+        elif s[idx] == '-':
+            # Handle unary minus
+            idx += 1
+            return -1 * parse_expression()[0], idx
+        else:
+            # Invalid character
+            raise ValueError("Invalid character")
+
+    def add(a, b):
+        return a + b, idx
+
+    def subtract(a, b):
+        return a - b, idx
+
+    def multiply(a, b):
+        return a * b, idx
+
+    def divide(a, b):
+        return a / b, idx
+
+    # Main parsing loop
+    idx = 0
+    result, idx = parse_expression()
+    return result
+```

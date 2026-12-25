@@ -1,0 +1,28 @@
+```python
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.cache = {}
+        self.keys = []  # To keep track of the order of use
+
+    def get(self, key):
+        if key in self.cache:
+            # Remove and add back to the end of the list
+            self.keys.remove(key)
+            self.keys.append(key)
+            return self.cache[key]
+        return -1
+
+    def put(self, key, value):
+        if key in self.cache:
+            # Remove the old value and key
+            self.cache.pop(key)
+            self.keys.remove(key)
+        # Add the new key and value
+        self.cache[key] = value
+        self.keys.append(key)
+        # If capacity is exceeded, remove the first element (oldest)
+        if len(self.cache) > self.capacity:
+            self.cache.pop(self.keys[0])
+            self.keys.pop(0)
+```

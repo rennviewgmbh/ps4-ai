@@ -1,0 +1,28 @@
+[Unit]
+Description=llama.cpp server - Qwen3-1.7B Q4_K_M on the PS4 GPU (patched RADV, mainline llama.cpp)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+EnvironmentFile=/etc/llama-server.env
+Environment=VK_ICD_FILENAMES=/opt/mesa-ps4-compute/share/vulkan/icd.d/radeon_icd.x86_64.json
+Environment=VK_DRIVER_FILES=/opt/mesa-ps4-compute/share/vulkan/icd.d/radeon_icd.x86_64.json
+Environment=GGML_VK_PREFER_HOST_MEMORY=1
+# 64K context: Qwen3-1.7B was trained to 40,960 tokens, so YaRN x2 is used.
+# All 28 layers keep a KV cache: q8_0 K + q4_0 V (~3.0 GiB) is the largest that fits;
+# q8_0/q8_0 (~4.0 GiB) caused a global OOM on the 5.7 GiB shared memory.
+ExecStart=/opt/llm/llama.cpp/build-vk/bin/llama-server -m /opt/llm/models/Qwen3-1.7B-Q4_K_M.gguf --alias qwen3-1.7b -ngl 99 -t 4 -np 1 -c 65536 --rope-scaling yarn --rope-scale 2 --yarn-orig-ctx 32768 -fa on -ctk q8_0 -ctv q4_0 --jinja --host 0.0.0.0 --port 8080 --api-key ${LLAMA_API_KEY}
+Restart=on-failure
+RestartSec=10
+Nice=5
+DynamicUser=yes
+SupplementaryGroups=render video
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
